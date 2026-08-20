@@ -1,0 +1,515 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MKM North West — High-Level Access Cleaning | Greater Manchester &amp; Cheshire</title>
+<style>
+:root{
+  --ink:#0d1319; --body:#3a4550; --muted:#6d7885; --faint:#9aa4b0;
+  --paper:#ffffff; --ground:#f5f7f9; --panel:#eaeef2; --rule:#dbe1e8; --rule-2:#c0c9d3;
+  --navy:#12304e; --navy-2:#1d4570; --navy-soft:#e7edf4;
+  --amber:#b8791a; --amber-soft:#fbf1e0;
+  --green:#1a6444;
+  --shadow:0 1px 2px rgba(13,19,25,.05),0 12px 32px -20px rgba(13,19,25,.32);
+  --shadow-lg:0 2px 4px rgba(13,19,25,.06),0 22px 48px -24px rgba(13,19,25,.38);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);
+  font:16px/1.62 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  -webkit-font-smoothing:antialiased}
+h1,h2,h3,.serif{font-family:Georgia,"Times New Roman",serif;font-weight:600;letter-spacing:-.005em}
+p{margin:0 0 15px}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 26px}
+.narrow{max-width:760px}
+
+/* ---------- top bar ---------- */
+.topbar{background:var(--navy);color:#fff;font-size:13.5px}
+.topbar .wrap{display:flex;flex-wrap:wrap;gap:8px 26px;align-items:center;justify-content:space-between;padding-top:9px;padding-bottom:9px}
+.topbar .creds{display:flex;flex-wrap:wrap;gap:6px 18px;color:#c3d3e4;font-size:12.5px;letter-spacing:.02em}
+.topbar a.tel{color:#fff;text-decoration:none;font-weight:700;letter-spacing:.01em}
+.topbar a.tel:hover{color:#ffd9a3}
+
+/* ---------- nav ---------- */
+nav{background:var(--paper);border-bottom:1px solid var(--rule);position:sticky;top:0;z-index:40}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;padding-top:14px;padding-bottom:14px}
+.brand{display:flex;align-items:center;gap:11px;text-decoration:none}
+.brand img{height:38px;width:auto;display:block}
+.brand .bn{font-family:Georgia,serif;font-size:19px;font-weight:700;color:var(--navy);line-height:1.1}
+.brand .bs{font-size:10.5px;letter-spacing:.11em;text-transform:uppercase;color:var(--muted);margin-top:2px}
+.navlinks{display:flex;gap:24px;font-size:14.5px}
+.navlinks a{text-decoration:none;color:var(--body)}
+.navlinks a:hover{color:var(--navy)}
+@media(max-width:860px){.navlinks{display:none}}
+.btn{display:inline-block;background:var(--amber);color:#fff;text-decoration:none;font-weight:700;
+  padding:11px 20px;border-radius:4px;font-size:14.5px;border:none;cursor:pointer;
+  transition:transform .12s ease,box-shadow .12s ease}
+.btn:hover{transform:translateY(-1px);box-shadow:0 6px 18px -8px rgba(184,121,26,.7)}
+.btn.navy{background:var(--navy)}
+.btn.navy:hover{box-shadow:0 6px 18px -8px rgba(18,48,78,.7)}
+.btn.big{padding:15px 30px;font-size:16px;width:100%}
+
+/* ---------- hero ---------- */
+.hero{position:relative;background:var(--navy);color:#fff;overflow:hidden}
+.hero .bg{position:absolute;inset:0;
+  background-image:linear-gradient(105deg,rgba(9,24,40,.94) 0%,rgba(9,24,40,.86) 46%,rgba(9,24,40,.55) 100%),url('img/abseiling-window-cleaning.jpg');
+  background-size:cover;background-position:center 30%}
+.hero .wrap{position:relative;display:grid;grid-template-columns:1.08fr .92fr;gap:52px;
+  padding-top:60px;padding-bottom:60px;align-items:center}
+@media(max-width:900px){.hero .wrap{grid-template-columns:1fr;gap:32px;padding-top:44px;padding-bottom:44px}}
+.tag{display:inline-block;background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.28);
+  color:#fff;font-size:11.5px;letter-spacing:.13em;text-transform:uppercase;font-weight:700;
+  padding:5px 12px;border-radius:3px;margin-bottom:20px}
+.hero h1{font-size:clamp(31px,4.9vw,50px);line-height:1.08;margin:0 0 18px;color:#fff}
+.hero .dek{font-size:18px;color:#cfdcea;max-width:50ch;margin-bottom:22px}
+.hero ul{list-style:none;padding:0;margin:0 0 4px}
+.hero ul li{padding-left:26px;position:relative;margin-bottom:9px;font-size:15.5px;color:#e2eaf3}
+.hero ul li::before{content:"";position:absolute;left:0;top:8px;width:11px;height:11px;
+  border-left:2.5px solid var(--amber);border-bottom:2.5px solid var(--amber);transform:rotate(-45deg)}
+
+/* form card */
+.card{background:var(--paper);border-radius:8px;box-shadow:var(--shadow-lg);padding:26px 26px 24px;color:var(--ink)}
+.card h3{margin:0 0 4px;font-size:21px}
+.card .cs{font-size:13.5px;color:var(--muted);margin:0 0 18px;line-height:1.5}
+.fg{margin-bottom:13px}
+.fg label{display:block;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);margin-bottom:5px}
+.fg input,.fg select{width:100%;padding:11px 12px;border:1px solid var(--rule-2);border-radius:4px;
+  font-size:15px;font-family:inherit;background:var(--paper);color:var(--ink)}
+.fg input:focus,.fg select:focus{outline:2px solid var(--navy-2);outline-offset:-1px;border-color:var(--navy-2)}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+@media(max-width:420px){.frow{grid-template-columns:1fr}}
+.fnote{font-size:12px;color:var(--faint);margin:11px 0 0;text-align:center;line-height:1.5}
+
+/* ---------- trust bar ---------- */
+.trust{background:var(--ground);border-bottom:1px solid var(--rule)}
+.trust .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:22px 42px;padding-top:22px;padding-bottom:22px}
+.trust img{height:44px;width:auto;opacity:.82;filter:grayscale(100%);transition:opacity .15s,filter .15s}
+.trust img:hover{opacity:1;filter:grayscale(0)}
+.trust .ins{font-size:13.5px;color:var(--body);text-align:center;line-height:1.5}
+.trust .ins b{color:var(--navy);font-weight:700;display:block;font-size:15px}
+
+/* ---------- sections ---------- */
+section{padding:66px 0}
+section.tint{background:var(--ground);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.eyebrow{font-size:11.5px;letter-spacing:.15em;text-transform:uppercase;color:var(--amber);font-weight:700;margin-bottom:11px}
+h2{font-size:clamp(25px,3.6vw,37px);line-height:1.14;margin:0 0 16px}
+.lede{font-size:17.5px;color:var(--muted);max-width:62ch;margin-bottom:34px}
+.center{text-align:center}
+.center .lede{margin-left:auto;margin-right:auto}
+
+/* proof */
+.proof{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px}
+.pq{background:var(--paper);border:1px solid var(--rule);border-radius:8px;padding:26px 26px 22px;box-shadow:var(--shadow)}
+section.tint .pq{background:var(--paper)}
+.pq .q{font-family:Georgia,serif;font-size:18.5px;line-height:1.55;color:var(--ink);margin:0 0 18px}
+.pq .who{display:flex;align-items:baseline;gap:9px;flex-wrap:wrap;border-top:1px solid var(--rule);padding-top:14px}
+.pq .who b{font-size:14.5px}
+.pq .who span{font-size:13px;color:var(--muted)}
+
+/* services */
+.svcs{display:grid;grid-template-columns:repeat(auto-fit,minmax(268px,1fr));gap:20px}
+.svc{border-radius:8px;overflow:hidden;background:var(--paper);border:1px solid var(--rule);
+  box-shadow:var(--shadow);transition:transform .13s ease,box-shadow .13s ease}
+.svc:hover{transform:translateY(-3px);box-shadow:var(--shadow-lg)}
+.svc .im{height:172px;background-size:cover;background-position:center}
+.svc .bd{padding:20px 21px 22px}
+.svc h3{margin:0 0 8px;font-size:19px}
+.svc p{font-size:14.5px;color:var(--body);margin:0 0 12px}
+.spec{display:flex;flex-wrap:wrap;gap:6px}
+.spec span{font-size:11.5px;font-weight:700;letter-spacing:.03em;background:var(--navy-soft);
+  color:var(--navy);padding:3px 9px;border-radius:3px}
+
+/* process */
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(232px,1fr));gap:1px;background:var(--rule);
+  border:1px solid var(--rule);border-radius:8px;overflow:hidden}
+.step{background:var(--paper);padding:26px 24px}
+.step .n{width:32px;height:32px;border-radius:50%;background:var(--navy);color:#fff;
+  display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;margin-bottom:14px}
+.step h3{font-size:17px;margin:0 0 7px}
+.step p{font-size:14px;color:var(--body);margin:0}
+
+/* compliance */
+.comp{display:grid;grid-template-columns:1.15fr .85fr;gap:44px;align-items:center}
+@media(max-width:880px){.comp{grid-template-columns:1fr;gap:28px}}
+.complist{list-style:none;padding:0;margin:0}
+.complist li{display:flex;gap:13px;padding:13px 0;border-bottom:1px solid var(--rule);font-size:15px}
+.complist li:last-child{border-bottom:none}
+.complist .k{font-weight:700;color:var(--navy);min-width:170px;flex:none}
+.compcard{background:var(--navy);color:#fff;border-radius:8px;padding:30px 28px;box-shadow:var(--shadow-lg)}
+.compcard h3{color:#fff;margin:0 0 10px;font-size:21px}
+.compcard p{color:#c6d5e5;font-size:14.5px;margin-bottom:20px}
+
+/* areas */
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.pills span{background:var(--paper);border:1px solid var(--rule-2);color:var(--body);
+  font-size:13.5px;padding:6px 13px;border-radius:99px}
+section.tint .pills span{background:var(--paper)}
+
+/* cta */
+.cta{position:relative;color:#fff;overflow:hidden;padding:0}
+.cta .bg{position:absolute;inset:0;
+  background-image:linear-gradient(rgba(9,24,40,.9),rgba(9,24,40,.9)),url('img/cladding-cleaning.jpg');
+  background-size:cover;background-position:center}
+.cta .wrap{position:relative;padding-top:70px;padding-bottom:70px;text-align:center}
+.cta h2{color:#fff}
+.cta .lede{color:#c9d8e7;margin-left:auto;margin-right:auto}
+.ctabtns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:6px}
+.btn.ghost{background:transparent;border:2px solid rgba(255,255,255,.55);color:#fff}
+.btn.ghost:hover{background:rgba(255,255,255,.1);box-shadow:none}
+
+footer{background:#0a1723;color:#8d9dae;font-size:13.5px;padding:44px 0 34px}
+footer .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:30px}
+footer h4{color:#fff;font-size:12px;letter-spacing:.11em;text-transform:uppercase;margin:0 0 13px;font-family:inherit;font-weight:700}
+footer a{color:#b9c6d3;text-decoration:none} footer a:hover{color:#fff}
+footer ul{list-style:none;padding:0;margin:0} footer li{margin-bottom:8px}
+.legal{border-top:1px solid #1c2c3c;margin-top:34px;padding-top:20px;font-size:12.5px;color:#6d7d8e;line-height:1.7}
+
+.demo-note{background:var(--amber-soft);border-bottom:1px solid #e8d3ae;color:#6d4a0f;
+  font-size:13px;text-align:center;padding:9px 20px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<div class="demo-note"><strong>Concept demo</strong> &middot; built by AG1 Consulting for Allan McKim, 20 August 2026 &middot; commercial-only positioning</div>
+
+<div class="topbar">
+  <div class="wrap">
+    <div class="creds">
+      <span>IRATA Certified</span><span>IPAF Trained</span><span>PASMA Certified</span><span>Federation of Window Cleaners</span>
+    </div>
+    <a class="tel" href="tel:07830438472">07830 438 472</a>
+  </div>
+</div>
+
+<nav>
+  <div class="wrap">
+    <a class="brand" href="#top">
+      <img src="img/logo.png" alt="MKM North West">
+      <span><span class="bn">MKM North West</span><span class="bs">High-Level Access Cleaning</span></span>
+    </a>
+    <div class="navlinks">
+      <a href="#services">Services</a>
+      <a href="#process">How we work</a>
+      <a href="#compliance">Compliance</a>
+      <a href="#areas">Areas</a>
+    </div>
+    <a class="btn" href="#survey">Request a site survey</a>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="bg"></div>
+  <div class="wrap">
+    <div>
+      <span class="tag">Commercial &amp; Industrial Only</span>
+      <h1>The access contractor trusted by a McLaren and Rolls-Royce dealership.</h1>
+      <p class="dek">Rope access and powered access cleaning for facades, cladding, glazing and
+      gutters across Greater Manchester and Cheshire. Fully certified, fully insured, and set up for
+      multi-site contracts.</p>
+      <ul>
+        <li>IRATA certified rope access for buildings a MEWP cannot reach</li>
+        <li>&pound;5m public liability, &pound;10m employers liability</li>
+        <li>Scheduled contracts, planned maintenance and one-off remedial works</li>
+      </ul>
+    </div>
+
+    <div class="card" id="survey">
+      <h3>Request a site survey</h3>
+      <p class="cs">Tell us about the building and we will come back with an access method and a
+      written quotation. No cost, no obligation.</p>
+      <form onsubmit="event.preventDefault();this.innerHTML='<div style=&quot;text-align:center;padding:34px 8px&quot;><div style=&quot;font-family:Georgia,serif;font-size:21px;color:#12304e;margin-bottom:8px&quot;>Thank you.</div><p style=&quot;color:#6d7885;font-size:14.5px;margin:0&quot;>This is a demonstration form. On the live site this would reach Allan within seconds by email and text.</p></div>';">
+        <div class="fg">
+          <label for="btype">Type of building</label>
+          <select id="btype" required>
+            <option value="">Please select…</option>
+            <option>Car dealership or showroom</option>
+            <option>Factory or warehouse</option>
+            <option>Office or business park</option>
+            <option>Retail unit or retail park</option>
+            <option>School, college or university</option>
+            <option>Student accommodation</option>
+            <option>Apartment block or high rise</option>
+            <option>Care home or healthcare</option>
+            <option>Hotel or leisure</option>
+            <option>Other commercial premises</option>
+          </select>
+        </div>
+        <div class="frow">
+          <div class="fg">
+            <label for="height">Approx. height</label>
+            <select id="height" required>
+              <option value="">Select…</option>
+              <option>Ground to 1st floor</option>
+              <option>2 to 3 storeys</option>
+              <option>4 to 8 storeys</option>
+              <option>9 storeys or higher</option>
+              <option>Not sure</option>
+            </select>
+          </div>
+          <div class="fg">
+            <label for="sites">Number of sites</label>
+            <select id="sites" required>
+              <option value="">Select…</option>
+              <option>1 site</option>
+              <option>2 to 5 sites</option>
+              <option>6 to 20 sites</option>
+              <option>More than 20 sites</option>
+            </select>
+          </div>
+        </div>
+        <div class="fg">
+          <label for="freq">What do you need</label>
+          <select id="freq" required>
+            <option value="">Select…</option>
+            <option>Ongoing scheduled contract</option>
+            <option>Annual or bi-annual clean</option>
+            <option>One-off remedial or reactive works</option>
+            <option>Tender or quotation for comparison</option>
+          </select>
+        </div>
+        <div class="frow">
+          <div class="fg"><label for="nm">Your name</label><input id="nm" type="text" required></div>
+          <div class="fg"><label for="ph">Phone</label><input id="ph" type="tel" required></div>
+        </div>
+        <div class="fg"><label for="co">Company</label><input id="co" type="text" required></div>
+        <button class="btn big" type="submit">Request site survey</button>
+        <p class="fnote">Commercial enquiries only. We respond to every survey request within one working day.</p>
+      </form>
+    </div>
+  </div>
+</header>
+
+<div class="trust">
+  <div class="wrap">
+    <img src="img/international-rope-access-trade-association-logo.png" alt="IRATA International">
+    <img src="img/international-powered-access-federation-logo-new.png" alt="IPAF">
+    <img src="img/pasma-1.png" alt="PASMA">
+    <img src="img/FWC-Logo.png" alt="Federation of Window Cleaners">
+    <div class="ins"><b>&pound;5m / &pound;10m</b>Public &amp; products liability / employers liability</div>
+  </div>
+</div>
+
+<section>
+  <div class="wrap center">
+    <div class="eyebrow">Who we clean for</div>
+    <h2>Buildings where the finish is part of the brand.</h2>
+    <p class="lede">Prestige automotive, premium retail and education have one thing in common. The
+    outside of the building is the first thing a customer judges, and it has to be maintained without
+    disrupting a working site.</p>
+  </div>
+  <div class="wrap">
+    <div class="proof">
+      <div class="pq">
+        <p class="q">&ldquo;After the floods of recent months it left our gutters at the dealership
+        completely blocked up and looking unsightly.&rdquo;</p>
+        <div class="who"><b>Julie Johnson</b><span>McLaren / Rolls-Royce, Manchester</span></div>
+      </div>
+      <div class="pq">
+        <p class="q">&ldquo;MKM have cleaned our windows and cleared gutters etc at Wellington School
+        for over six years.&rdquo;</p>
+        <div class="who"><b>John Rogerson</b><span>Wellington School</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="tint" id="services">
+  <div class="wrap">
+    <div class="eyebrow">Services</div>
+    <h2>Five ways we get to the parts of your building nobody else can reach.</h2>
+    <p class="lede">Every job starts with the access question. We hold the certification for all
+    three methods, so the survey decides the approach rather than the equipment we happen to own.</p>
+
+    <div class="svcs">
+      <div class="svc">
+        <div class="im" style="background-image:url('img/abseiling-window-cleaning.jpg')"></div>
+        <div class="bd">
+          <h3>Rope access cleaning</h3>
+          <p>IRATA certified abseil teams for high-rise glazing, facades and features where there is
+          no ground access and no room for a platform.</p>
+          <div class="spec"><span>IRATA CERTIFIED</span><span>NO ROAD CLOSURE</span></div>
+        </div>
+      </div>
+      <div class="svc">
+        <div class="im" style="background-image:url('img/cladding-cleaning.jpg')"></div>
+        <div class="bd">
+          <h3>Cladding cleaning</h3>
+          <p>Factory, warehouse and industrial cladding restored across full elevations, working to
+          a schedule that fits around production and delivery hours.</p>
+          <div class="spec"><span>MEWP</span><span>FULL ELEVATIONS</span></div>
+        </div>
+      </div>
+      <div class="svc">
+        <div class="im" style="background-image:url('img/commercial-gutter-cleaning.jpg')"></div>
+        <div class="bd">
+          <h3>Commercial gutter clearance</h3>
+          <p>Inspection, clearance and maintenance of industrial guttering, with condition reporting
+          so blockages are found before they become water ingress.</p>
+          <div class="spec"><span>INSPECTION REPORT</span><span>PLANNED OR REACTIVE</span></div>
+        </div>
+      </div>
+      <div class="svc">
+        <div class="im" style="background-image:url('img/commercial-window-cleaning.jpg')"></div>
+        <div class="bd">
+          <h3>Commercial window cleaning</h3>
+          <p>Glazing, foyers, atria and walkways on scheduled contracts for facilities managers,
+          managing agents and building owners.</p>
+          <div class="spec"><span>SCHEDULED CONTRACTS</span><span>MULTI-SITE</span></div>
+        </div>
+      </div>
+      <div class="svc">
+        <div class="im" style="background-image:url('img/MKM-North-West-Cleaning-Services.jpg')"></div>
+        <div class="bd">
+          <h3>Powered access</h3>
+          <p>IPAF trained operators working from mobile elevated platforms where a MEWP is the
+          safest and fastest route to the work.</p>
+          <div class="spec"><span>IPAF TRAINED</span><span>PASMA CERTIFIED</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="process">
+  <div class="wrap">
+    <div class="eyebrow">How we work</div>
+    <h2>Four steps, and you know the cost before anyone leaves the ground.</h2>
+    <p class="lede">The reason buildings get left is usually not budget. It is that nobody wants to
+    start a process they cannot predict. This one is short.</p>
+
+    <div class="steps">
+      <div class="step">
+        <div class="n">1</div>
+        <h3>Site survey</h3>
+        <p>We attend, assess the access options and photograph the elevations. There is no charge
+        and no obligation.</p>
+      </div>
+      <div class="step">
+        <div class="n">2</div>
+        <h3>Method and quotation</h3>
+        <p>A written quotation stating the access method, the crew, the duration and the price,
+        with risk assessment and method statement supplied.</p>
+      </div>
+      <div class="step">
+        <div class="n">3</div>
+        <h3>Scheduled works</h3>
+        <p>Booked around your operating hours. Certified operatives, own equipment, and site
+        induction completed before work starts.</p>
+      </div>
+      <div class="step">
+        <div class="n">4</div>
+        <h3>Sign-off and schedule</h3>
+        <p>Completion report with photographs, and if you want it, the next visit diarised so the
+        building never gets back to this state.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="tint" id="compliance">
+  <div class="wrap">
+    <div class="comp">
+      <div>
+        <div class="eyebrow">Compliance</div>
+        <h2>Everything your procurement team is going to ask for.</h2>
+        <p class="lede" style="margin-bottom:22px">Published here so onboarding does not need a
+        phone call.</p>
+        <ul class="complist">
+          <li><span class="k">Rope access</span><span>IRATA certified technicians</span></li>
+          <li><span class="k">Powered access</span><span>IPAF trained operatives</span></li>
+          <li><span class="k">Access towers</span><span>PASMA certified</span></li>
+          <li><span class="k">Trade body</span><span>Federation of Window Cleaners member</span></li>
+          <li><span class="k">Public liability</span><span>&pound;5,000,000 public and products liability</span></li>
+          <li><span class="k">Employers liability</span><span>&pound;10,000,000</span></li>
+          <li><span class="k">Registered company</span><span>MKM North West Ltd, company no. 13780939</span></li>
+          <li><span class="k">Documentation</span><span>RAMS supplied for every site before works begin</span></li>
+        </ul>
+      </div>
+      <div class="compcard">
+        <h3>Need the paperwork now?</h3>
+        <p>Certificates, insurance schedules and a sample risk assessment and method statement,
+        sent as a single pack the same working day.</p>
+        <a class="btn big" href="#survey" style="background:#fff;color:#12304e">Request compliance pack</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="areas">
+  <div class="wrap">
+    <div class="eyebrow">Areas we cover</div>
+    <h2>Greater Manchester, Cheshire and the wider North West.</h2>
+    <p class="lede">Based in Handforth, working across the business parks, industrial estates, retail
+    parks and campuses of the North West. Multi-site contracts covered nationally.</p>
+    <div class="pills">
+      <span>Manchester</span><span>Salford</span><span>Trafford Park</span><span>Stockport</span>
+      <span>Wilmslow</span><span>Handforth</span><span>Cheadle</span><span>Altrincham</span>
+      <span>Warrington</span><span>Chester</span><span>Crewe</span><span>Macclesfield</span>
+      <span>Bolton</span><span>Bury</span><span>Oldham</span><span>Rochdale</span>
+      <span>Wigan</span><span>Preston</span><span>Liverpool</span><span>Runcorn</span>
+    </div>
+  </div>
+</section>
+
+<section class="cta">
+  <div class="bg"></div>
+  <div class="wrap">
+    <h2>Let us survey the building.</h2>
+    <p class="lede">We will tell you the access method, the timescale and the price. If it is not
+    worth doing, we will tell you that too.</p>
+    <div class="ctabtns">
+      <a class="btn" href="#survey">Request a site survey</a>
+      <a class="btn ghost" href="tel:07830438472">Call 07830 438 472</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <h4>MKM North West Ltd</h4>
+      <p style="margin:0 0 8px">High-level access cleaning for commercial and industrial buildings
+      across Greater Manchester, Cheshire and the North West.</p>
+      <p style="margin:0">Company no. 13780939</p>
+    </div>
+    <div>
+      <h4>Services</h4>
+      <ul>
+        <li><a href="#services">Rope access cleaning</a></li>
+        <li><a href="#services">Cladding cleaning</a></li>
+        <li><a href="#services">Commercial gutter clearance</a></li>
+        <li><a href="#services">Commercial window cleaning</a></li>
+        <li><a href="#services">Powered access</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Accreditation</h4>
+      <ul>
+        <li>IRATA International</li>
+        <li>IPAF</li>
+        <li>PASMA</li>
+        <li>Federation of Window Cleaners</li>
+      </ul>
+    </div>
+    <div>
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="tel:07830438472">07830 438 472</a></li>
+        <li><a href="mailto:allan@mkmnw.co.uk">allan@mkmnw.co.uk</a></li>
+        <li>Handforth, Wilmslow, Cheshire</li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap"><div class="legal">
+    Concept demonstration produced by AG1 Consulting on 20 August 2026 for discussion with Allan
+    McKim. Accreditation, insurance and client references shown here are taken from MKM North West's
+    own published material and have not been independently verified. Photography is MKM's existing
+    site imagery. Not a live website.
+  </div></div>
+</footer>
+
+</body>
+</html>
