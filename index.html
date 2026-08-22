@@ -1,293 +1,249 @@
-<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>MKM North West — Online Presence Audit</title>
-<style>
-:root{
-  --ink:#0f141a; --body:#39434f; --muted:#6b7684; --faint:#98a2af;
-  --paper:#ffffff; --ground:#f4f6f8; --panel:#eef1f4; --rule:#dde2e8; --rule-2:#c3ccd6;
-  --navy:#16324f; --navy-soft:#e6ecf3;
-  --f:#b3261e; --f-soft:#fbeae9;
-  --d:#b1670b; --d-soft:#fdf1e0;
-  --c:#8a7407; --c-soft:#fbf5dd;
-  --b:#1c6b45; --b-soft:#e4f1ea;
-  --shadow:0 1px 2px rgba(15,20,26,.05),0 10px 28px -18px rgba(15,20,26,.28);
-}
-*{box-sizing:border-box}
-body{margin:0;background:var(--ground);color:var(--ink);
-  font:16px/1.62 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
-  -webkit-font-smoothing:antialiased}
-.wrap{max-width:960px;margin:0 auto;padding:0 24px 88px}
-h1,h2,h3,.serif{font-family:Georgia,"Times New Roman",serif;font-weight:600}
-
-/* masthead */
-.mast{padding:52px 0 0}
-.eyebrow{font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--navy);font-weight:700}
-h1{font-size:clamp(32px,5.4vw,50px);line-height:1.06;margin:14px 0 0;letter-spacing:-.01em}
-.sub{color:var(--muted);font-size:17px;margin:14px 0 0;max-width:62ch}
-.meta{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:20px;font-size:12.5px;color:var(--faint)}
-.meta b{color:var(--body);font-weight:600}
-
-/* grade block */
-.grade{display:grid;grid-template-columns:auto 1fr;gap:26px;align-items:center;
-  background:var(--paper);border:1px solid var(--rule);border-radius:6px;
-  padding:26px 28px;margin:30px 0 0;box-shadow:var(--shadow)}
-@media(max-width:600px){.grade{grid-template-columns:1fr;gap:16px}}
-.badge{width:118px;height:118px;border-radius:6px;background:var(--f-soft);border:2px solid var(--f);
-  display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--f)}
-.badge .g{font-family:Georgia,serif;font-size:56px;line-height:1;font-weight:700}
-.badge .s{font-size:12px;letter-spacing:.06em;margin-top:5px;font-weight:700}
-.grade h2{margin:0 0 8px;font-size:22px}
-.grade p{margin:0;color:var(--body);font-size:15px}
-
-/* headline findings */
-.finds{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:1px;
-  background:var(--rule);border:1px solid var(--rule);border-radius:6px;margin:22px 0 0;overflow:hidden}
-.find{background:var(--paper);padding:18px 18px 20px}
-.find .n{font-family:Georgia,serif;font-size:32px;line-height:1;color:var(--f);font-weight:700}
-.find .n.ok{color:var(--b)}
-.find .l{font-size:13px;color:var(--body);margin-top:8px;line-height:1.45}
-
-section{margin-top:52px}
-.sec-h{border-top:2px solid var(--ink);padding-top:12px;margin-bottom:6px}
-h2.sec{font-size:clamp(21px,3vw,27px);margin:0}
-.lede{color:var(--muted);font-size:16px;margin:8px 0 20px;max-width:66ch}
-
-/* scorecard table */
-.tw{overflow-x:auto;border:1px solid var(--rule);border-radius:6px;background:var(--paper);box-shadow:var(--shadow)}
-table{border-collapse:collapse;width:100%;min-width:660px;font-size:14.5px}
-th{background:var(--panel);text-align:left;padding:11px 14px;font-size:10.5px;letter-spacing:.09em;
-  text-transform:uppercase;color:var(--muted);font-weight:700;border-bottom:1px solid var(--rule-2)}
-td{padding:13px 14px;border-bottom:1px solid var(--rule);vertical-align:top;line-height:1.5}
-tbody tr:last-child td{border-bottom:none}
-td.cat{font-weight:600;width:23%}
-td.sc{width:74px;white-space:nowrap;font-variant-numeric:tabular-nums;font-weight:700}
-.pill{display:inline-block;font-size:11.5px;font-weight:700;padding:2px 8px;border-radius:3px;letter-spacing:.03em}
-.p-f{background:var(--f-soft);color:var(--f)} .p-d{background:var(--d-soft);color:var(--d)}
-.p-c{background:var(--c-soft);color:var(--c)} .p-b{background:var(--b-soft);color:var(--b)}
-
-/* callout */
-.call{background:var(--paper);border:1px solid var(--rule);border-left:4px solid var(--f);
-  border-radius:0 6px 6px 0;padding:20px 22px;margin:22px 0;box-shadow:var(--shadow)}
-.call.navy{border-left-color:var(--navy)} .call.good{border-left-color:var(--b)}
-.call-l{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--f);display:block;margin-bottom:8px}
-.call.navy .call-l{color:var(--navy)} .call.good .call-l{color:var(--b)}
-.call p{margin:0 0 12px} .call p:last-child{margin-bottom:0}
-.quote{font-family:Georgia,serif;font-style:italic;font-size:17px;color:var(--ink);
-  border-left:3px solid var(--rule-2);padding-left:16px;margin:14px 0}
-code{background:var(--panel);padding:1.5px 6px;border-radius:3px;font-size:13px;
-  font-family:ui-monospace,SFMono-Regular,Consolas,monospace;color:var(--navy)}
-
-ul{margin:0 0 16px;padding-left:22px} li{margin-bottom:9px}
-p{margin:0 0 14px}
-strong{font-weight:650}
-
-/* priority list */
-.pri{counter-reset:p;margin:20px 0 0;padding:0;list-style:none}
-.pri li{counter-increment:p;position:relative;padding:16px 18px 16px 60px;background:var(--paper);
-  border:1px solid var(--rule);border-radius:6px;margin-bottom:10px;box-shadow:var(--shadow)}
-.pri li::before{content:counter(p);position:absolute;left:18px;top:16px;width:26px;height:26px;
-  background:var(--navy);color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;
-  font-size:13px;font-weight:700;font-family:-apple-system,sans-serif}
-.pri h4{margin:0 0 5px;font-size:16px;font-family:Georgia,serif}
-.pri p{margin:0;font-size:14px;color:var(--body)}
-
-footer{margin-top:60px;padding-top:20px;border-top:2px solid var(--ink);font-size:12.5px;color:var(--faint);line-height:1.75}
-</style>
-</head>
-<body>
-<div class="wrap">
-
-<header class="mast">
-  <div class="eyebrow">Online Presence Audit &middot; Prepared 20 August 2026</div>
-  <h1>MKM North West Ltd</h1>
-  <p class="sub">A category-by-category review of how the business appears to a facilities manager,
-  building manager or dealership group searching for a high-level access cleaning contractor
-  in Greater Manchester and Cheshire.</p>
-  <div class="meta">
-    <span><b>Prepared for</b> Allan McKim</span>
-    <span><b>Company</b> 13780939</span>
-    <span><b>Reviewed</b> mkmnw.co.uk</span>
-    <span><b>By</b> AG1 Consulting</span>
+<title>MKM North West — Digital Presence Audit</title><style>
+:root{--bg:#0d1117;--panel:#161b22;--ink:#e6edf3;--mut:#9aa7b4;--line:#2a3340;--accent:#2f81f7;
+  --good:#3fb950;--bad:#f85149;--gradF:#f85149;--gradD:#e8702a;--gradC:#d29922;--gradB:#3fb950;--gradA:#2ea043;}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+.eyebrow{letter-spacing:.18em;text-transform:uppercase;font-size:12px;color:var(--mut);font-weight:600}
+header{padding:46px 0 28px;border-bottom:1px solid var(--line);background:radial-gradient(1200px 400px at 70% -10%,rgba(47,129,247,.18),transparent)}
+h1{font-size:30px;font-weight:800;margin:10px 0 6px;letter-spacing:-.01em}
+.sub{color:var(--mut);font-size:15px}
+.hero{display:grid;grid-template-columns:300px 1fr;gap:26px;align-items:center;margin:34px 0 8px}
+@media(max-width:760px){.hero{grid-template-columns:1fr}}
+.gradecard{border:1px solid var(--line);border-radius:18px;padding:26px;text-align:center;position:relative;overflow:hidden}
+.gc-F{background:linear-gradient(160deg,#2a1410,#1c2330)}.gc-D{background:linear-gradient(160deg,#2a1c10,#1c2330)}
+.gc-C{background:linear-gradient(160deg,#2a2410,#1c2330)}.gc-B{background:linear-gradient(160deg,#102a1a,#1c2330)}
+.bigletter{font-size:96px;font-weight:900;line-height:1;position:relative}
+.bl-F{color:var(--gradF);text-shadow:0 0 40px rgba(248,81,73,.45)}
+.bl-D{color:var(--gradD);text-shadow:0 0 40px rgba(232,112,42,.45)}
+.bl-C{color:var(--gradC);text-shadow:0 0 40px rgba(210,153,34,.45)}
+.score100{font-size:18px;color:var(--mut);margin-top:6px;position:relative}
+.heroread h2{font-size:21px;font-weight:800;margin-bottom:10px}
+.heroread p{color:var(--mut);font-size:15.5px}
+.heroread .tag{display:inline-block;margin-top:14px;padding:6px 12px;border:1px solid var(--line);border-radius:999px;font-size:13px;color:var(--ink);background:var(--panel)}
+section{padding:34px 0;border-bottom:1px solid var(--line)}
+.h{font-size:13px;color:var(--mut);text-transform:uppercase;letter-spacing:.14em;font-weight:700;margin-bottom:18px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:760px){.grid{grid-template-columns:1fr}}
+.row{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px;display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center}
+.rname{font-weight:600;font-size:15px}
+.bar{height:7px;background:#0b0f15;border-radius:99px;margin-top:9px;overflow:hidden}
+.fill{height:100%;border-radius:99px}
+.badge{font-weight:800;font-size:15px;min-width:46px;height:46px;border-radius:10px;display:flex;align-items:center;justify-content:center;color:#0d1117}
+.gF{background:var(--gradF)}.gD{background:var(--gradD)}.gC{background:var(--gradC)}.gB{background:var(--gradB);color:#06210f}.gA{background:var(--gradA);color:#06210f}
+.sc{font-size:12px;color:var(--mut);margin-top:3px}
+.flag{background:linear-gradient(160deg,#2a1410,#161b22);border:1px solid #6f2a1f;border-radius:14px;padding:20px 22px;margin-bottom:14px}
+.flag .lab{font-size:12px;text-transform:uppercase;letter-spacing:.12em;color:var(--bad);font-weight:700;margin-bottom:8px}
+.win{background:linear-gradient(160deg,#0f2417,#161b22);border:1px solid #1f6f3a;border-radius:14px;padding:20px 22px;margin-bottom:14px}
+.win .lab{font-size:12px;text-transform:uppercase;letter-spacing:.12em;color:var(--good);font-weight:700;margin-bottom:8px}
+.warn{background:linear-gradient(160deg,#2a2410,#161b22);border:1px solid #6f5a1f;border-radius:14px;padding:20px 22px;margin-bottom:14px}
+.warn .lab{font-size:12px;text-transform:uppercase;letter-spacing:.12em;color:var(--gradC);font-weight:700;margin-bottom:8px}
+.flag p,.win p,.warn p{color:var(--mut);font-size:14.5px;margin-bottom:9px}
+.flag p:last-child,.win p:last-child,.warn p:last-child{margin-bottom:0}
+.flag b,.win b,.warn b{color:var(--ink)}
+.flag ul,.win ul,.warn ul{margin:0 0 9px 20px;color:var(--mut);font-size:14.5px}
+.flag li,.win li,.warn li{margin-bottom:6px}
+.code{background:#0b0f15;border:1px solid var(--line);border-radius:8px;padding:14px 16px;margin:12px 0;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:12.5px;line-height:1.85;color:var(--mut);overflow-x:auto}
+.code .ph{color:#ff9d94;font-weight:700}.code .ok{color:#84e0a8;font-weight:700}.code .c{color:#5b6672}
+.cmp{width:100%;border-collapse:collapse;font-size:14px;background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.cmp th{text-align:left;padding:11px 14px;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--mut);border-bottom:1px solid var(--line);font-weight:700}
+.cmp td{padding:11px 14px;border-bottom:1px solid var(--line);color:var(--mut);vertical-align:top}
+.cmp tr:last-child td{border-bottom:none}.cmp td b{color:var(--ink)}.cmp tr.you td{background:#241a12}
+.cmp .yes{color:var(--good);font-weight:700}.cmp .no{color:var(--bad);font-weight:700}
+.opp{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media(max-width:760px){.opp{grid-template-columns:1fr}}
+.ocard{background:linear-gradient(160deg,#0f2417,#161b22);border:1px solid #1f6f3a;border-radius:14px;padding:20px;text-align:center}
+.ocard .lab{font-size:12px;text-transform:uppercase;letter-spacing:.12em;color:var(--mut)}
+.ocard .big{font-size:30px;font-weight:900;color:var(--good);margin:8px 0 2px}
+.ocard .small{font-size:13px;color:var(--mut)}
+.oppnote{color:var(--mut);font-size:14px;margin-top:14px}.oppnote b{color:var(--ink)}
+.arrow{display:flex;align-items:center;justify-content:center;gap:18px;margin:6px 0 2px;flex-wrap:wrap}
+.pill{font-size:60px;font-weight:900;line-height:1}
+.pill.from-F{color:var(--gradF)}.pill.from-D{color:var(--gradD)}.pill.from-C{color:var(--gradC)}
+.pill.to{color:var(--gradA)}
+.pilllab{font-size:12px;color:var(--mut);text-align:center;text-transform:uppercase;letter-spacing:.1em}
+.ar{font-size:34px;color:var(--mut)}
+ul.road{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:760px){ul.road{grid-template-columns:1fr}}
+ul.road li{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:8px;padding:11px 14px;font-size:14.5px}
+.road2 li{border-left-color:var(--good)}
+.cta{text-align:center;padding:40px 0 56px}
+.cta h2{font-size:22px;font-weight:800;margin-bottom:8px}
+.cta p{color:var(--mut);font-size:15px}
+footer{color:var(--mut);font-size:12.5px;text-align:center;padding:22px 0 40px;line-height:1.7}
+</style></head><body>
+<header>
+  <div class="wrap">
+    <div class="eyebrow">Digital Presence Audit</div>
+    <h1>MKM North West Ltd</h1>
+    <div class="sub">Prepared for Allan McKim &middot; mkmnw.co.uk &middot; Company 13780939 &middot; Greater Manchester &amp; Cheshire &middot; 20 August 2026</div>
   </div>
 </header>
 
-<div class="grade">
-  <div class="badge"><div class="g">F</div><div class="s">26 / 100</div></div>
-  <div>
-    <h2>The credentials are excellent. The website is working against them.</h2>
-    <p>MKM holds IRATA, IPAF, PASMA and Federation of Window Cleaners accreditation, carries
-    &pound;5m public liability and &pound;10m employers liability, and cleans for a McLaren and
-    Rolls-Royce dealership. That is a specification most access contractors cannot match. None of it
-    is being used to win work, and several things on the site actively disqualify MKM from the
-    larger contracts it is built to deliver.</p>
+<div class="wrap">
+
+  <div class="hero">
+    <div class="gradecard gc-F">
+      <div class="bigletter bl-F">F</div>
+      <div class="score100">26 / 100</div>
+    </div>
+    <div class="heroread">
+      <h2>The credentials are excellent. The website is working against them.</h2>
+      <p>IRATA, IPAF, PASMA and Federation of Window Cleaners accreditation, &pound;5m public liability
+      and &pound;10m employers liability, and you clean for a McLaren and Rolls-Royce dealership. That
+      is a specification most access contractors cannot match. <b>None of it is being used to win work,
+      and several things on the site actively disqualify you from the larger contracts you are built to
+      deliver.</b></p>
+      <span class="tag">You have plenty of small jobs and want the larger, qualified ones</span>
+    </div>
   </div>
+
+  <section>
+    <div class="h">The Finding That Matters Most</div>
+    <div class="flag">
+      <div class="lab">Your website is the machine producing the small jobs</div>
+      <p>The site sells domestic window cleaning and commercial rope access with equal weight. Both sit
+      in the main navigation. Around <b>thirty area pages</b> are built for residential catchments
+      &mdash; Wilmslow, Bramhall, Didsbury, Chorlton. The domestic page offers one-off cleans and
+      four-weekly rounds. And on that same page:</p>
+      <div class="code">
+mkmnw.co.uk &middot; domestic services page
+<span class="ph">"Payment with cash or via bank transfer is preferred
+ for all domestic cleaning services."</span>
+      </div>
+      <p>A facilities manager procuring a cladding clean or a rope access contract for a dealership
+      group does not read that as friendly. <b>They read it as a sole trader who is not set up for
+      purchase orders, 30-day terms or supplier onboarding</b> &mdash; and it appears on the same domain
+      they are assessing you on.</p>
+      <p>Two buyers with nothing in common are sharing one website, and <b>the smaller one is setting
+      the tone.</b></p>
+    </div>
+    <div class="warn">
+      <div class="lab">The commercial pages confirm the gap</div>
+      <p>The commercial window cleaning page names exactly the right audience &mdash; "local businesses,
+      Facilities Managers, letting agents and building management companies" &mdash; and then gives them
+      <b>no form, no address, no company number, no method statement, no insurance certificate and no
+      case study.</b> It asks them to "get in touch with us to find out why we are the right team for
+      you", and gives a mobile number.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="h">The Scorecard &mdash; 12 Categories</div>
+    <div class="grid">
+      <div class="row"><div><div class="rname">Accreditation and compliance</div><div class="sc">The one genuine strength. IRATA, IPAF, PASMA, FWC, &pound;5m public and &pound;10m employers liability. None above the fold.</div><div class="bar"><div class="fill gB" style="width:80%"></div></div></div><div class="badge gB">B</div></div>
+      <div class="row"><div><div class="rname">Local search footprint</div><div class="sc">A large area-page network exists &mdash; genuinely useful groundwork, but built for residential towns not business parks.</div><div class="bar"><div class="fill gC" style="width:50%"></div></div></div><div class="badge gC">C</div></div>
+      <div class="row"><div><div class="rname">Proof and case evidence</div><div class="sc">Two real named testimonials &mdash; McLaren/Rolls-Royce Manchester and Wellington School, six years. Truncated and buried.</div><div class="bar"><div class="fill gD" style="width:40%"></div></div></div><div class="badge gD">D</div></div>
+      <div class="row"><div><div class="rname">Commercial service depth</div><div class="sc">Pages for cladding, gutters, rope and powered access, all general. No working heights, no RAMS, no site survey offer.</div><div class="bar"><div class="fill gD" style="width:40%"></div></div></div><div class="badge gD">D</div></div>
+      <div class="row"><div><div class="rname">Audience positioning</div><div class="sc">Domestic and commercial carry equal weight. The site is optimised for the job type you are trying to move away from.</div><div class="bar"><div class="fill gF" style="width:20%"></div></div></div><div class="badge gF">F</div></div>
+      <div class="row"><div><div class="rname">Procurement credibility</div><div class="sc">Mobile and personal email only. No landline, registered address, company number or VAT number. "Cash preferred" on a service page.</div><div class="bar"><div class="fill gF" style="width:20%"></div></div></div><div class="badge gF">F</div></div>
+      <div class="row"><div><div class="rname">Copy quality</div><div class="sc">"commercail clients" and "residential costomers" in the first homepage sentence; "from wth windows" on the commercial page.</div><div class="bar"><div class="fill gF" style="width:20%"></div></div></div><div class="badge gF">F</div></div>
+      <div class="row"><div><div class="rname">Technical health</div><div class="sc">Server reports PHP 7.4.33 &mdash; end of life since 28 Nov 2022, unpatched. WordPress + Elementor, so a live risk. HTTPS is correct.</div><div class="bar"><div class="fill gF" style="width:20%"></div></div></div><div class="badge gF">F</div></div>
+      <div class="row"><div><div class="rname">Reviews and reputation</div><div class="sc">No rating or review count displayed anywhere, and none surfaced in search. Against competitors who publish theirs, that reads as an absence.</div><div class="bar"><div class="fill gF" style="width:10%"></div></div></div><div class="badge gF">F</div></div>
+      <div class="row"><div><div class="rname">Freshness and maintenance</div><div class="sc">Footer reads Copyright 2021. Every image was uploaded in December 2021, the month you incorporated. Nothing added since.</div><div class="bar"><div class="fill gF" style="width:10%"></div></div></div><div class="badge gF">F</div></div>
+      <div class="row"><div><div class="rname">Lead capture</div><div class="sc">Not one enquiry form on the entire website. Zero form elements in the homepage source. Every enquiry must start with a phone call.</div><div class="bar"><div class="fill gF" style="width:2%"></div></div></div><div class="badge gF">F</div></div>
+      <div class="row"><div><div class="rname">Conversion tracking</div><div class="sc">UA-115016460-2 &mdash; Universal Analytics, which stopped processing data 1 July 2023. No GA4, no call tracking, no pixel.</div><div class="bar"><div class="fill gF" style="width:2%"></div></div></div><div class="badge gF">F</div></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="h">The Opportunity in Numbers</div>
+    <div class="opp">
+      <div class="ocard"><div class="lab">One new commercial contract a quarter</div><div class="big">&pound;40,000</div><div class="small">added annual contract value</div></div>
+      <div class="ocard"><div class="lab">Two a quarter</div><div class="big">&pound;80,000</div><div class="small">added annual contract value</div></div>
+      <div class="ocard"><div class="lab">Three a quarter</div><div class="big">&pound;120,000</div><div class="small">added annual contract value</div></div>
+    </div>
+    <p class="oppnote">Illustrated at <b>&pound;10,000 of annual contract value per commercial site</b>
+    &mdash; a multi-visit cladding, gutter and high-level glazing schedule on a dealership, school or
+    managed building. The point is the shape, not the exact figure: <b>commercial work recurs and
+    domestic rounds do not scale</b>. Four extra contracts a year is a small number of wins and a large
+    change to the business &mdash; and none of it is reachable while the site has no form and reads as a
+    cash-preferred window round.</p>
+  </section>
+
+  <section>
+    <div class="h">What You Already Have That Most Competitors Do Not</div>
+    <div class="win">
+      <div class="lab">This is the part worth protecting</div>
+      <ul>
+        <li><b>A McLaren and Rolls-Royce dealership reference.</b> Prestige automotive is one of the
+        hardest facilities environments to get into and one of the easiest to sell from. It is currently
+        one truncated sentence about blocked gutters.</li>
+        <li><b>Six years at one site.</b> Wellington School has kept you since roughly 2019. Retention
+        is the hardest thing for a facilities buyer to verify and the most persuasive thing they can
+        hear.</li>
+        <li><b>IRATA certification.</b> Rope access is a real barrier to entry &mdash; it lets you quote
+        buildings a cherry picker cannot reach and most local window cleaners cannot touch.</li>
+        <li><b>&pound;10m employers liability.</b> Above the level many contracts require, and a number
+        that ends procurement conversations early in your favour.</li>
+      </ul>
+      <p>Manchester has a real IRATA field &mdash; Kirata, HCS Cleaning Services, Specialist Access
+      Cleaning, Rope Access Maintenance UK all hold the same certification and publish it prominently.
+      <b>IRATA alone does not separate you. The dealership and prestige showroom work does</b>, and it is
+      the one thing none of them lead with.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="h">Estimated Size of the Business</div>
+    <div class="warn">
+      <div class="lab">From public record &mdash; wider band than usual, and here is why</div>
+      <p><b>Turnover roughly &pound;150,000 to &pound;400,000.</b></p>
+      <p>Incorporated December 2021, so four and a half years trading. A small IRATA-certified access
+      team carrying &pound;10m employers liability, running a domestic round alongside commercial
+      contracts across Greater Manchester and Cheshire. Small-company filings do not disclose turnover,
+      and no VAT number is published on the site, so this band is deliberately wide.</p>
+      <p><b>The relevant part:</b> whatever the exact figure, the mix inside it is the issue. A domestic
+      round bills small and recurs weakly; commercial access contracts bill larger and recur annually.
+      <b>Changing the mix is worth more than changing the volume</b>, and that is a positioning job, not
+      an advertising one.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="h">Projected Grade After Build</div>
+    <div class="arrow">
+      <div><div class="pill from-F">F</div><div class="pilllab">Today &middot; 26</div></div>
+      <div class="ar">&rarr;</div>
+      <div><div class="pill to">A&minus;</div><div class="pilllab">After &middot; 86</div></div>
+    </div>
+    <p class="oppnote" style="text-align:center">The credentials already carry a B. Almost everything
+    below the line is structure, copy and a form.</p>
+  </section>
+
+  <section>
+    <div class="h">Priority Roadmap &mdash; Fix First</div>
+    <ul class="road">
+      <li><b>Separate the two businesses.</b> Commercial and domestic need different front doors &mdash; the commercial site must not mention cash, one-off cleans or four-weekly rounds anywhere</li>
+      <li><b>Put a qualifying enquiry form in the hero.</b> Building type, approximate height, access method, number of sites, frequency &mdash; a written brief before you pick up the phone</li>
+      <li><b>Lead with the dealership work.</b> McLaren and Rolls-Royce above the fold, the six-year school retention alongside it</li>
+      <li><b>Correct the three spelling errors.</b> They are the first words a dealership group reads</li>
+    </ul>
+    <div class="h" style="margin-top:24px">Build Next &mdash; Compounding Growth</div>
+    <ul class="road road2">
+      <li><b>Publish the compliance pack:</b> accreditation logos, both insurance figures, company number and registered address on every page, plus a downloadable one-page sheet</li>
+      <li><b>Fix the measurement</b> &mdash; a GA4 property and call tracking, so within a month you can say what a commercial lead costs</li>
+      <li><b>Update the server off PHP 7.4</b> &mdash; unpatched since November 2022 and a live risk on WordPress</li>
+      <li><b>Re-point the area pages</b> at business parks, industrial estates and retail parks instead of residential towns</li>
+    </ul>
+  </section>
+
+  <div class="cta">
+    <h2>You are IRATA certified with a McLaren reference and no enquiry form.</h2>
+    <p>A facilities manager cannot onboard you, cannot download your compliance, cannot submit a brief,
+    and reads "cash preferred" on the way past.</p>
+  </div>
+
 </div>
-
-<div class="finds">
-  <div class="find"><div class="n">0</div><div class="l">Enquiry forms anywhere on the website. Every page asks the buyer to phone a mobile or send an email.</div></div>
-  <div class="find"><div class="n">3 yrs</div><div class="l">Since the site's analytics stopped recording. No visit, call or enquiry has been measured since 1 July 2023.</div></div>
-  <div class="find"><div class="n">2021</div><div class="l">The copyright year in the footer, and the upload date of every single image on the site.</div></div>
-  <div class="find"><div class="n ok">4</div><div class="l">Genuine industry accreditations held, none of which appear above the fold on any page.</div></div>
-</div>
-
-<section>
-  <div class="sec-h"><h2 class="sec">The finding that matters most</h2></div>
-  <p class="lede">You said you have plenty of small jobs and want the larger, qualified ones. Your
-  website is the machine producing the small jobs.</p>
-
-  <p>The site sells domestic window cleaning and commercial rope access work with equal weight. Both
-  sit in the main navigation. There are around thirty area pages built around residential catchments
-  such as Wilmslow, Bramhall, Didsbury and Chorlton. The domestic page offers one-off cleans and
-  four-weekly rounds.</p>
-
-  <p>And on that same domestic page is this line:</p>
-
-  <div class="quote">"Payment with cash or via bank transfer is preferred for all domestic cleaning services."</div>
-
-  <div class="call">
-    <span class="call-l">Why this costs you the big contracts</span>
-    <p>A facilities manager procuring a cladding clean or a rope access contract for a dealership
-    group does not read that as friendly. They read it as a sole trader who is not set up for
-    purchase orders, 30-day terms or a supplier onboarding process. It appears on the same domain
-    they are assessing you on.</p>
-    <p><strong>Two buyers with nothing in common are being asked to share one website, and the
-    smaller one is setting the tone.</strong></p>
-  </div>
-
-  <p>The commercial pages themselves confirm the gap. The commercial window cleaning page names the
-  right audience &mdash; <em>"local businesses, Facilities Managers, letting agents and building
-  management companies"</em> &mdash; and then gives them no form, no address, no company number, no
-  method statement, no insurance certificate and no case study. It asks them to <em>"get in touch
-  with us to find out why we are the right team for you"</em> and gives a mobile number.</p>
-</section>
-
-<section>
-  <div class="sec-h"><h2 class="sec">The scorecard</h2></div>
-  <p class="lede">Twelve categories, each scored out of ten and weighted equally.</p>
-
-  <div class="tw">
-  <table>
-    <thead><tr><th>Category</th><th>Score</th><th>Grade</th><th>What we found</th></tr></thead>
-    <tbody>
-      <tr>
-        <td class="cat">Lead capture</td><td class="sc">0/10</td><td><span class="pill p-f">F</span></td>
-        <td>There is not a single enquiry form on the website. We checked the homepage source directly and found zero form elements. Every enquiry must be initiated by the visitor picking up a phone or opening an email client.</td>
-      </tr>
-      <tr>
-        <td class="cat">Conversion tracking</td><td class="sc">0/10</td><td><span class="pill p-f">F</span></td>
-        <td>The site runs <code>UA-115016460-2</code>, a Universal Analytics property. Universal Analytics stopped processing new data on <strong>1 July 2023</strong>. There is no GA4 property to replace it. No call tracking, no Meta pixel, no conversion measurement of any kind.</td>
-      </tr>
-      <tr>
-        <td class="cat">Audience positioning</td><td class="sc">2/10</td><td><span class="pill p-f">F</span></td>
-        <td>Domestic and commercial services carry equal weight in navigation and page count. The area pages target residential catchments. The site is optimised for the job type you are trying to move away from.</td>
-      </tr>
-      <tr>
-        <td class="cat">Procurement credibility</td><td class="sc">2/10</td><td><span class="pill p-f">F</span></td>
-        <td>Contact is a mobile number and a personal email address. No landline, no registered address, no company number, no VAT number on the site. "Cash preferred" appears on a service page. Nothing a supplier onboarding form asks for is published.</td>
-      </tr>
-      <tr>
-        <td class="cat">Copy quality</td><td class="sc">2/10</td><td><span class="pill p-f">F</span></td>
-        <td>Two spelling errors in the first sentence on the homepage: <code>commercail clients</code> and <code>residential costomers</code>. A third on the commercial window cleaning page: <code>from wth windows</code>. These are the first words a dealership group reads.</td>
-      </tr>
-      <tr>
-        <td class="cat">Proof and case evidence</td><td class="sc">4/10</td><td><span class="pill p-d">D</span></td>
-        <td>Two real, named testimonials exist &mdash; Julie Johnson at McLaren / Rolls-Royce Manchester, and John Rogerson at Wellington School citing over six years of service. Both are truncated, neither carries an outcome, and neither appears near a call to action. This is the strongest asset on the site and it is buried.</td>
-      </tr>
-      <tr>
-        <td class="cat">Reviews and reputation</td><td class="sc">1/10</td><td><span class="pill p-f">F</span></td>
-        <td>No review rating or review count is displayed anywhere on the site, and none surfaced in search. For a contractor being compared against competitors who publish theirs, this reads as an absence rather than a neutral.</td>
-      </tr>
-      <tr>
-        <td class="cat">Accreditation and compliance</td><td class="sc">8/10</td><td><span class="pill p-b">B</span></td>
-        <td><strong>The one genuine strength.</strong> IRATA certified, IPAF trained, PASMA certified, Federation of Window Cleaners member, &pound;5m public and products liability, &pound;10m employers liability. Marked down only because none of it appears above the fold or on a downloadable compliance sheet.</td>
-      </tr>
-      <tr>
-        <td class="cat">Commercial service depth</td><td class="sc">4/10</td><td><span class="pill p-d">D</span></td>
-        <td>Service pages exist for cladding, gutters, rope access and powered access, but stay general. No working heights, no equipment specification beyond a passing mention of dead weight trolleys, no RAMS process, no site survey offer, no indication of contract structure or frequency options.</td>
-      </tr>
-      <tr>
-        <td class="cat">Local search footprint</td><td class="sc">5/10</td><td><span class="pill p-c">C</span></td>
-        <td>A large network of area pages exists, which is genuinely useful groundwork. The problem is orientation: they are built for residential towns rather than the business parks, industrial estates and retail parks where the contract work sits.</td>
-      </tr>
-      <tr>
-        <td class="cat">Technical health</td><td class="sc">2/10</td><td><span class="pill p-f">F</span></td>
-        <td>The server reports <code>PHP 7.4.33</code>. PHP 7.4 reached end of life on <strong>28 November 2022</strong> and has received no security patches since. The site is WordPress with Elementor, so this is a live risk rather than a theoretical one. HTTPS is correctly configured.</td>
-      </tr>
-      <tr>
-        <td class="cat">Freshness and maintenance</td><td class="sc">1/10</td><td><span class="pill p-f">F</span></td>
-        <td>The footer reads <strong>Copyright 2021</strong>. Every image on the site was uploaded in <strong>December 2021</strong>, the month the company was incorporated. Nothing has been added in four and a half years of trading.</td>
-      </tr>
-    </tbody>
-  </table>
-  </div>
-</section>
-
-<section>
-  <div class="sec-h"><h2 class="sec">What you already have that most competitors do not</h2></div>
-
-  <div class="call good">
-    <span class="call-l">This is the part worth protecting</span>
-    <p><strong>A McLaren and Rolls-Royce dealership reference.</strong> Prestige automotive is one of
-    the hardest facilities environments to get into and one of the easiest to sell from. It is
-    currently one truncated sentence about blocked gutters.</p>
-    <p><strong>Six years at one site.</strong> Wellington School has kept you since roughly 2019.
-    Retention is the single hardest thing for a facilities buyer to verify and the single most
-    persuasive thing they can hear.</p>
-    <p><strong>IRATA certification.</strong> Rope access is a real barrier to entry. It is what lets
-    you quote buildings that a cherry picker cannot reach and most local window cleaners cannot
-    touch.</p>
-    <p><strong>&pound;10m employers liability.</strong> Above the level many contracts require, and
-    a number that ends procurement conversations early in your favour.</p>
-  </div>
-
-  <p>Manchester has a real IRATA field &mdash; Kirata, HCS Cleaning Services, Specialist Access
-  Cleaning, Rope Access Maintenance UK and others all hold the same certification and publish it
-  prominently. <strong>IRATA alone does not separate you.</strong> The dealership and prestige
-  showroom work does, and that is the one thing none of them lead with.</p>
-</section>
-
-<section>
-  <div class="sec-h"><h2 class="sec">Priority order</h2></div>
-  <p class="lede">Ranked by effect on the size of job you attract, not by effort.</p>
-
-  <ol class="pri">
-    <li>
-      <h4>Separate the two businesses</h4>
-      <p>Commercial and domestic need different front doors. The domestic round is a fine business and there is no reason to drop it, but it cannot share a homepage with a rope access tender. The commercial site should not mention cash, one-off cleans or four-weekly rounds anywhere.</p>
-    </li>
-    <li>
-      <h4>Put a qualifying enquiry form in the hero</h4>
-      <p>Not a contact page. A form on the first screen that asks building type, approximate height, access method, number of sites and frequency. That single change filters small jobs out and hands you a written brief before you ever pick up the phone.</p>
-    </li>
-    <li>
-      <h4>Lead with the dealership work</h4>
-      <p>McLaren and Rolls-Royce above the fold, with the school retention alongside it. Prestige automotive and premium retail is a defensible position that the other IRATA firms in Manchester are not claiming.</p>
-    </li>
-    <li>
-      <h4>Publish the compliance pack</h4>
-      <p>Accreditation logos, both insurance figures, company number and registered address on every page, plus a downloadable one-page compliance sheet. This is what gets you through supplier onboarding without a phone call.</p>
-    </li>
-    <li>
-      <h4>Fix the measurement</h4>
-      <p>A GA4 property and call tracking, so that within a month you can say which enquiries came from where and what a commercial lead actually costs. Right now nobody can answer that, including you.</p>
-    </li>
-    <li>
-      <h4>Correct the copy and update the server</h4>
-      <p>Three spelling errors and a four-year-old PHP version. Both are quick, and both are the kind of detail a procurement officer notices.</p>
-    </li>
-  </ol>
-</section>
 
 <footer>
-  Prepared by AG1 Consulting, 20 August 2026, for Allan McKim of MKM North West Ltd (company 13780939).<br>
-  All findings were taken directly from mkmnw.co.uk and its server response on that date, and from the
-  public Companies House record. Accreditation and insurance claims are as stated on MKM's own website
-  and have not been independently verified with the issuing bodies.
+  Prepared by Andrei Givero &middot; AG1 Consulting &middot; 20 August 2026<br>
+  For Allan McKim of MKM North West Ltd (company 13780939). All findings taken directly from mkmnw.co.uk
+  and its server response on that date, and from the public Companies House record. Accreditation and
+  insurance claims are as stated on MKM's own website and have not been independently verified with the
+  issuing bodies. Revenue and contract-value figures are estimates and illustrations from public data,
+  not statements of account and not a guarantee.
 </footer>
-
-</div>
-</body>
-</html>
+</body></html>
